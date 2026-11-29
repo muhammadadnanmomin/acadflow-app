@@ -55,7 +55,7 @@ export default function TableOfContents({ content }: { content: string }) {
   if (headings.length === 0) return null;
 
   return (
-    <nav className="sticky top-24" aria-label="Table of contents">
+    <nav aria-label="Table of contents">
       <h4 className="text-sm font-bold text-navy uppercase tracking-wider mb-3">
         On This Page
       </h4>

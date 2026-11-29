@@ -174,7 +174,7 @@ export default async function ArticlePage({ params }: Props) {
 
           {/* Sidebar */}
           <aside className="hidden lg:block">
-            <div className="sticky top-24 space-y-8">
+            <div className="sticky top-24 max-h-[calc(100vh-7rem)] overflow-y-auto pr-2 space-y-8">
               <TableOfContents content={article.content} />
 
               {/* Related Articles */}
