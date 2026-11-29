@@ -173,13 +173,16 @@ export default async function ArticlePage({ params }: Props) {
           </article>
 
           {/* Sidebar */}
-          <aside className="hidden lg:block">
-            <div className="sticky top-24 max-h-[calc(100vh-7rem)] overflow-y-auto pr-2 space-y-8">
-              <TableOfContents content={article.content} />
+          <aside className="hidden lg:block self-start">
+            <div className="sticky top-24 space-y-6">
+              {/* TOC with independent scroll */}
+              <div className="max-h-[calc(100vh-14rem)] overflow-y-auto pr-2 scrollbar-thin">
+                <TableOfContents content={article.content} />
+              </div>
 
-              {/* Related Articles */}
+              {/* Related Articles - always visible below TOC */}
               {relatedArticles.length > 0 && (
-                <div>
+                <div className="border-t border-border pt-4">
                   <h4 className="text-sm font-bold text-navy uppercase tracking-wider mb-3">Related Articles</h4>
                   <div className="space-y-3">
                     {relatedArticles.map(ra => (

@@ -278,3 +278,13 @@ html {
 ::-webkit-scrollbar-thumb:hover {
   background: var(--color-grey-dark);
 }
+
+/* Thin scrollbar for TOC sidebar */
+.scrollbar-thin::-webkit-scrollbar {
+  width: 4px;
+}
+
+.scrollbar-thin {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-grey-medium) transparent;
+}
