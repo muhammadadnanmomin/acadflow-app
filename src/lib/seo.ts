@@ -9,8 +9,9 @@ export function generateArticleMetadata(article: Article): Metadata {
   const image = article.ogImage || article.featuredImage;
 
   return {
-    title: `${title} | ${siteConfig.name}`,
+    title,
     description,
+    ...(article.tags.length > 0 ? { keywords: article.tags } : {}),
     alternates: {
       canonical: url,
     },
@@ -20,10 +21,11 @@ export function generateArticleMetadata(article: Article): Metadata {
       url,
       siteName: siteConfig.name,
       type: 'article',
+      locale: 'en_IN',
       publishedTime: article.publishedAt,
       modifiedTime: article.updatedAt || article.publishedAt,
       authors: [article.author],
-      ...(image ? { images: [{ url: image, width: 1200, height: 630, alt: article.title }] } : {}),
+      ...(image ? { images: [{ url: image, width: 1200, height: 630, alt: article.featuredImageAlt || article.title }] } : {}),
     },
     twitter: {
       card: 'summary_large_image',
@@ -40,7 +42,7 @@ export function generateCategoryMetadata(categoryName: string, categoryDescripti
   const url = `${siteConfig.url}/category/${slug}`;
 
   return {
-    title: `${title} | ${siteConfig.name}`,
+    title,
     description,
     alternates: {
       canonical: url,
@@ -65,8 +67,9 @@ export function generateArticleJsonLd(article: Article) {
     '@context': 'https://schema.org',
     '@type': 'Article',
     headline: article.title,
-    description: article.excerpt,
-    image: article.featuredImage,
+    description: article.seoDescription || article.excerpt,
+    ...(article.featuredImage ? { image: `${siteConfig.url}${article.featuredImage}` } : {}),
+    ...(article.tags.length > 0 ? { keywords: article.tags.join(', ') } : {}),
     datePublished: article.publishedAt,
     dateModified: article.updatedAt || article.publishedAt,
     author: {

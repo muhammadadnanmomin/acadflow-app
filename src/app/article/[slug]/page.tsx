@@ -9,6 +9,12 @@ import Breadcrumbs from '@/components/Breadcrumbs';
 import ShareButtons from '@/components/ShareButtons';
 import TableOfContents from '@/components/TableOfContents';
 import ArticleCard from '@/components/ArticleCard';
+import GeneralAgriculturePromoCard from '@/components/GeneralAgriculturePromoCard';
+import {
+  GENERAL_AGRICULTURE_COVER_PATH,
+  getTopmateCheckoutUrl,
+  hasProductCoverImage,
+} from '@/lib/products';
 
 type Props = {
   params: Promise<{ slug: string }>;
@@ -55,6 +61,15 @@ export default async function ArticlePage({ params }: Props) {
   ]);
 
   const articleJsonLd = generateArticleJsonLd(article);
+  const promoMarker = '<!-- ACADFLOW_GEN_AGRI_PROMO -->';
+  const hasGenAgriPromo = article.content.includes(promoMarker);
+  const [contentBeforePromo, contentAfterPromo] = hasGenAgriPromo
+    ? article.content.split(promoMarker)
+    : [article.content, ''];
+  const checkoutUrl = hasGenAgriPromo ? getTopmateCheckoutUrl() : null;
+  const coverExists = hasGenAgriPromo
+    ? hasProductCoverImage(GENERAL_AGRICULTURE_COVER_PATH)
+    : false;
 
   return (
     <>
@@ -123,10 +138,27 @@ export default async function ArticlePage({ params }: Props) {
             </div>
 
             {/* Article Content */}
-            <div
-              className="article-content"
-              dangerouslySetInnerHTML={{ __html: article.content }}
-            />
+            {hasGenAgriPromo ? (
+              <>
+                <div
+                  className="article-content"
+                  dangerouslySetInnerHTML={{ __html: contentBeforePromo }}
+                />
+                <GeneralAgriculturePromoCard
+                  checkoutUrl={checkoutUrl}
+                  hasCoverImage={coverExists}
+                />
+                <div
+                  className="article-content"
+                  dangerouslySetInnerHTML={{ __html: contentAfterPromo }}
+                />
+              </>
+            ) : (
+              <div
+                className="article-content"
+                dangerouslySetInnerHTML={{ __html: article.content }}
+              />
+            )}
 
             {/* Tags */}
             {article.tags.length > 0 && (
