@@ -1,6 +1,7 @@
 import { MetadataRoute } from 'next';
 import { getAllArticles } from '@/lib/articles';
 import { categories } from '@/lib/config';
+import { studyProducts } from '@/lib/products';
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = 'https://acadflow.in';
@@ -16,6 +17,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${baseUrl}/disclaimer`, lastModified: new Date(), changeFrequency: 'yearly' as const, priority: 0.3 },
   ];
 
+  const productPages = studyProducts.map(product => ({
+    url: `${baseUrl}/resources/${product.slug}`,
+    lastModified: new Date(),
+    changeFrequency: 'weekly' as const,
+    priority: 0.8,
+  }));
+
   const categoryPages = categories.map(cat => ({
     url: `${baseUrl}/category/${cat.slug}`,
     lastModified: new Date(),
@@ -30,5 +38,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.8,
   }));
 
-  return [...staticPages, ...categoryPages, ...articlePages];
+  return [...staticPages, ...productPages, ...categoryPages, ...articlePages];
 }
