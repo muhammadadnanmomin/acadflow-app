@@ -12,6 +12,15 @@ const nextConfig: NextConfig = {
   images: {
     remotePatterns: [],
   },
+  async redirects() {
+    return [
+      {
+        source: '/blog/asrb-icar-general-agriculture-preparation-guide',
+        destination: '/article/asrb-icar-general-agriculture-preparation-guide',
+        permanent: true,
+      },
+    ];
+  },
   async headers() {
     return [
       {
@@ -28,6 +37,15 @@ const nextConfig: NextConfig = {
           {
             key: 'Referrer-Policy',
             value: 'strict-origin-when-cross-origin',
+          },
+        ],
+      },
+      {
+        source: '/previews/:path*',
+        headers: [
+          {
+            key: 'X-Frame-Options',
+            value: 'SAMEORIGIN',
           },
         ],
       },

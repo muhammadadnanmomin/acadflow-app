@@ -5,6 +5,9 @@ import { generalAgricultureProduct } from '@/lib/products';
 interface GeneralAgriculturePromoCardProps {
   checkoutUrl: string | null;
   hasCoverImage: boolean;
+  customTitle?: string;
+  customDescription?: string;
+  ctaLabel?: string;
 }
 
 const promoBenefits = [
@@ -17,8 +20,14 @@ const promoBenefits = [
 export default function GeneralAgriculturePromoCard({
   checkoutUrl,
   hasCoverImage,
+  customTitle,
+  customDescription,
+  ctaLabel,
 }: GeneralAgriculturePromoCardProps) {
   const product = generalAgricultureProduct;
+  const displayTitle = customTitle || product.title;
+  const displayDescription = customDescription || product.description;
+  const displayCta = ctaLabel || `Get General Agriculture Notes – ${product.priceDisplay}`;
 
   return (
     <aside
@@ -80,7 +89,7 @@ export default function GeneralAgriculturePromoCard({
           </div>
 
           <h3 className="text-xl sm:text-2xl font-bold text-navy leading-snug mb-2">
-            {product.title}
+            {displayTitle}
           </h3>
 
           <p className="text-sm font-medium text-[#1B4D3E] mb-2">
@@ -88,7 +97,7 @@ export default function GeneralAgriculturePromoCard({
           </p>
 
           <p className="text-sm sm:text-base text-[#374151] leading-relaxed mb-3">
-            {product.description}
+            {displayDescription}
           </p>
 
           <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2 mb-4">
@@ -139,7 +148,7 @@ export default function GeneralAgriculturePromoCard({
                 rel="noopener noreferrer"
                 className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-[#1B4D3E] text-white font-semibold text-sm sm:text-base shadow-sm hover:bg-[#143D30] transition-colors"
               >
-                <span>Get General Agriculture Notes – {product.priceDisplay}</span>
+                <span>{displayCta}</span>
                 <svg
                   className="w-4 h-4 shrink-0"
                   fill="none"

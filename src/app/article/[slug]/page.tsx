@@ -10,10 +10,13 @@ import ShareButtons from '@/components/ShareButtons';
 import TableOfContents from '@/components/TableOfContents';
 import ArticleCard from '@/components/ArticleCard';
 import GeneralAgriculturePromoCard from '@/components/GeneralAgriculturePromoCard';
+import GeneralAgriculturePreviewSection from '@/components/GeneralAgriculturePreviewSection';
 import {
   GENERAL_AGRICULTURE_COVER_PATH,
+  GENERAL_AGRICULTURE_PREVIEW_PDF_PATH,
   getTopmateCheckoutUrl,
   hasProductCoverImage,
+  hasProductPreviewPdf,
 } from '@/lib/products';
 
 type Props = {
@@ -62,14 +65,27 @@ export default async function ArticlePage({ params }: Props) {
 
   const articleJsonLd = generateArticleJsonLd(article);
   const promoMarker = '<!-- ACADFLOW_GEN_AGRI_PROMO -->';
-  const hasGenAgriPromo = article.content.includes(promoMarker);
-  const [contentBeforePromo, contentAfterPromo] = hasGenAgriPromo
-    ? article.content.split(promoMarker)
-    : [article.content, ''];
-  const checkoutUrl = hasGenAgriPromo ? getTopmateCheckoutUrl() : null;
-  const coverExists = hasGenAgriPromo
+  const completePromoMarker = '<!-- ACADFLOW_GEN_AGRI_PROMO_COMPLETE -->';
+  const previewMarker = '<!-- ACADFLOW_GEN_AGRI_PREVIEW -->';
+  const markerRegex =
+    /(<!-- ACADFLOW_GEN_AGRI_PROMO -->|<!-- ACADFLOW_GEN_AGRI_PROMO_COMPLETE -->|<!-- ACADFLOW_GEN_AGRI_PREVIEW -->)/;
+
+  const hasInteractiveBlocks =
+    article.content.includes(promoMarker) ||
+    article.content.includes(completePromoMarker) ||
+    article.content.includes(previewMarker);
+
+  const checkoutUrl = hasInteractiveBlocks ? getTopmateCheckoutUrl() : null;
+  const coverExists = hasInteractiveBlocks
     ? hasProductCoverImage(GENERAL_AGRICULTURE_COVER_PATH)
     : false;
+  const previewPdfExists = article.content.includes(previewMarker)
+    ? hasProductPreviewPdf(GENERAL_AGRICULTURE_PREVIEW_PDF_PATH)
+    : false;
+
+  const contentSegments = hasInteractiveBlocks
+    ? article.content.split(markerRegex)
+    : [article.content];
 
   return (
     <>
@@ -138,21 +154,47 @@ export default async function ArticlePage({ params }: Props) {
             </div>
 
             {/* Article Content */}
-            {hasGenAgriPromo ? (
-              <>
-                <div
-                  className="article-content"
-                  dangerouslySetInnerHTML={{ __html: contentBeforePromo }}
-                />
-                <GeneralAgriculturePromoCard
-                  checkoutUrl={checkoutUrl}
-                  hasCoverImage={coverExists}
-                />
-                <div
-                  className="article-content"
-                  dangerouslySetInnerHTML={{ __html: contentAfterPromo }}
-                />
-              </>
+            {hasInteractiveBlocks ? (
+              contentSegments.map((segment, index) => {
+                if (segment === previewMarker) {
+                  return (
+                    <GeneralAgriculturePreviewSection
+                      key={`preview-${index}`}
+                      hasCoverImage={coverExists}
+                      hasPreviewPdf={previewPdfExists}
+                    />
+                  );
+                }
+                if (segment === promoMarker) {
+                  return (
+                    <GeneralAgriculturePromoCard
+                      key={`promo-${index}`}
+                      checkoutUrl={checkoutUrl}
+                      hasCoverImage={coverExists}
+                    />
+                  );
+                }
+                if (segment === completePromoMarker) {
+                  return (
+                    <GeneralAgriculturePromoCard
+                      key={`promo-complete-${index}`}
+                      checkoutUrl={checkoutUrl}
+                      hasCoverImage={coverExists}
+                      customTitle="ASRB–ICAR CCE 2026 – General Agriculture Complete Notes (PDF)"
+                      customDescription="The free preview above covers only a sample portion. Get the complete, full-length PDF notes covering all topic-wise explanations, key facts, definitions, and revision summaries through Topmate checkout."
+                      ctaLabel="Get Complete General Agriculture Notes – ₹99"
+                    />
+                  );
+                }
+                if (!segment.trim()) return null;
+                return (
+                  <div
+                    key={`content-${index}`}
+                    className="article-content"
+                    dangerouslySetInnerHTML={{ __html: segment }}
+                  />
+                );
+              })
             ) : (
               <div
                 className="article-content"

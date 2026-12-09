@@ -25,6 +25,7 @@ export interface StudyProduct {
 }
 
 export const GENERAL_AGRICULTURE_COVER_PATH = '/images/asrb-icar-general-agriculture-cover.png';
+export const GENERAL_AGRICULTURE_PREVIEW_PDF_PATH = '/previews/asrb-icar-general-agriculture-50-page-preview.pdf';
 
 export const generalAgricultureProduct: StudyProduct = {
   slug: 'asrb-icar-general-agriculture-notes',
@@ -93,6 +94,14 @@ export const generalAgricultureProduct: StudyProduct = {
 export const studyProducts: StudyProduct[] = [generalAgricultureProduct];
 
 export function hasProductCoverImage(publicRelativePath: string): boolean {
+  const cleanPath = publicRelativePath.replace(/^\/+/, '');
+  const fullPath = path.join(process.cwd(), 'public', cleanPath);
+  return fs.existsSync(fullPath);
+}
+
+export function hasProductPreviewPdf(
+  publicRelativePath: string = GENERAL_AGRICULTURE_PREVIEW_PDF_PATH
+): boolean {
   const cleanPath = publicRelativePath.replace(/^\/+/, '');
   const fullPath = path.join(process.cwd(), 'public', cleanPath);
   return fs.existsSync(fullPath);
