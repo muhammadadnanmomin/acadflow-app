@@ -245,6 +245,46 @@ body {
   color: #374151;
 }
 
+.article-content .info-notice {
+  background: #f3faf8;
+  border: 1px solid #ccebe6;
+  border-left: 4px solid var(--color-teal);
+  padding: 1.25rem 1.35rem;
+  margin: 1.5rem 0 2rem;
+  border-radius: 0.5rem;
+  font-size: 0.96rem;
+  line-height: 1.7;
+  color: #1f2937;
+}
+
+.article-content .info-notice-title {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--color-navy);
+  margin-top: 0;
+  margin-bottom: 0.75rem;
+}
+
+.article-content .info-notice p {
+  margin-bottom: 0.75rem;
+  color: #374151;
+}
+
+.article-content .info-notice p:last-child {
+  margin-bottom: 0;
+}
+
+.article-content .info-notice ul {
+  margin-top: 0.5rem;
+  margin-bottom: 0;
+  padding-left: 1.25rem;
+}
+
+.article-content .info-notice li {
+  margin-bottom: 0.25rem;
+  color: var(--color-navy);
+}
+
 /* Smooth scroll */
 html {
   scroll-behavior: smooth;

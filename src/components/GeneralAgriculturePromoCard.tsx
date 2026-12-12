@@ -8,6 +8,7 @@ interface GeneralAgriculturePromoCardProps {
   customTitle?: string;
   customDescription?: string;
   ctaLabel?: string;
+  preCtaNotice?: string;
 }
 
 const promoBenefits = [
@@ -23,6 +24,7 @@ export default function GeneralAgriculturePromoCard({
   customTitle,
   customDescription,
   ctaLabel,
+  preCtaNotice,
 }: GeneralAgriculturePromoCardProps) {
   const product = generalAgricultureProduct;
   const displayTitle = customTitle || product.title;
@@ -139,6 +141,12 @@ export default function GeneralAgriculturePromoCard({
               <strong className="text-navy">Usage:</strong> Personal study
             </span>
           </div>
+
+          {preCtaNotice && (
+            <p className="text-xs sm:text-sm font-medium text-[#143D30] bg-[#E9F2EE] border border-[#1B4D3E]/20 rounded-lg px-3.5 py-2.5 mb-3.5 leading-relaxed">
+              {preCtaNotice}
+            </p>
+          )}
 
           {checkoutUrl ? (
             <div className="flex flex-wrap items-center gap-3">

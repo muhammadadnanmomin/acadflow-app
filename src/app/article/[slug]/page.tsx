@@ -180,9 +180,10 @@ export default async function ArticlePage({ params }: Props) {
                       key={`promo-complete-${index}`}
                       checkoutUrl={checkoutUrl}
                       hasCoverImage={coverExists}
-                      customTitle="ASRB–ICAR CCE 2026 – General Agriculture Complete Notes (PDF)"
+                      customTitle="ASRB–ICAR CCE 2026 Prelims – General Agriculture Complete Notes (PDF)"
                       customDescription="The free preview above covers only a sample portion. Get the complete, full-length PDF notes covering all topic-wise explanations, key facts, definitions, and revision summaries through Topmate checkout."
                       ctaLabel="Get Complete General Agriculture Notes – ₹99"
+                      preCtaNotice="These notes are exclusively for Preliminary Examination Paper I – General Agriculture. They are not intended for Mains preparation."
                     />
                   );
                 }
